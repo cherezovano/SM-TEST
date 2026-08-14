@@ -1,0 +1,215 @@
+databaseChangeLog:
+  - changeSet:
+      id: "Dim_Customer"
+      author: sqldbm
+      changes:
+        - sql:
+            dbms: snowflake
+            sql: |-
+              CREATE TRANSIENT TABLE Dim_Customer
+              (
+               CustomerId   int NOT NULL,
+               CustomerName string NOT NULL,
+               Phone        string,
+
+               CONSTRAINT PK_table_2 PRIMARY KEY ( CustomerId )
+              )
+              STAGE_FILE_FORMAT =
+              (
+               FORMAT_NAME = 'CsvFileFormat'
+              );
+      rollback:
+        - sql:
+            dbms: snowflake
+            sql: |-
+              DROP TABLE Dim_Customer;
+  - changeSet:
+      id: "Dim_Supplier"
+      author: sqldbm
+      changes:
+        - sql:
+            dbms: snowflake
+            sql: |-
+              CREATE TABLE Dim_Supplier
+              (
+               SupplierId  int NOT NULL,
+               CompanyName string NOT NULL,
+               Phone       string,
+
+               CONSTRAINT PK_Dim_Supplier PRIMARY KEY ( SupplierId )
+              )
+              STAGE_FILE_FORMAT =
+              (
+               FORMAT_NAME = 'CsvFileFormat'
+              );
+      rollback:
+        - sql:
+            dbms: snowflake
+            sql: |-
+              DROP TABLE Dim_Supplier;
+  - changeSet:
+      id: "Dim_Order"
+      author: sqldbm
+      changes:
+        - sql:
+            dbms: snowflake
+            sql: |-
+              CREATE TABLE Dim_Order
+              (
+               OrderId     int NOT NULL,
+               OrderNumber string NOT NULL,
+
+               CONSTRAINT PK_DIm_Order PRIMARY KEY ( OrderId )
+              )
+              STAGE_FILE_FORMAT =
+              (
+               FORMAT_NAME = 'CsvFileFormat'
+              );
+      rollback:
+        - sql:
+            dbms: snowflake
+            sql: |-
+              DROP TABLE Dim_Order;
+  - changeSet:
+      id: "Dim_Product"
+      author: sqldbm
+      changes:
+        - sql:
+            dbms: snowflake
+            sql: |-
+              CREATE TABLE Dim_Product
+              (
+               ProductId      int NOT NULL,
+               ProductName    string NOT NULL,
+               IsDiscontinued boolean NOT NULL,
+
+               CONSTRAINT PK_Product PRIMARY KEY ( ProductId )
+              )
+              STAGE_FILE_FORMAT =
+              (
+               TYPE = JSON
+              );
+      rollback:
+        - sql:
+            dbms: snowflake
+            sql: |-
+              DROP TABLE Dim_Product;
+  - changeSet:
+      id: "Dim_Date"
+      author: sqldbm
+      changes:
+        - sql:
+            dbms: snowflake
+            sql: |-
+              CREATE TABLE Dim_Date
+              (
+               DateId int NOT NULL,
+               Date   datetime NOT NULL,
+               Day    int NOT NULL,
+               Week   int NOT NULL,
+               Month  int NOT NULL,
+               Year   int NOT NULL,
+
+               CONSTRAINT PK_Dim_Date PRIMARY KEY ( DateId )
+              )
+              STAGE_FILE_FORMAT =
+              (
+               FORMAT_NAME = 'CsvFileFormat'
+              );
+      rollback:
+        - sql:
+            dbms: snowflake
+            sql: |-
+              DROP TABLE Dim_Date;
+  - changeSet:
+      id: "table_7"
+      author: sqldbm
+      changes:
+        - sql:
+            dbms: snowflake
+            sql: |-
+              CREATE TABLE table_7
+              (
+
+              );
+      rollback:
+        - sql:
+            dbms: snowflake
+            sql: |-
+              DROP TABLE table_7;
+  - changeSet:
+      id: "Schema_1.Fact Customer Orders"
+      author: sqldbm
+      changes:
+        - sql:
+            dbms: snowflake
+            sql: |-
+              CREATE TABLE Schema_1."Fact Customer Orders"
+              (
+               CustomerId int NOT NULL,
+               OrderId    int NOT NULL,
+               DateId     int NOT NULL,
+               SupplierId int NOT NULL,
+               ProductId  int NOT NULL,
+               Price      decimal NOT NULL,
+               Quantity   int NOT NULL,
+               Profit     decimal NOT NULL,
+
+               CONSTRAINT PK_Fact_Customer_Orders PRIMARY KEY ( CustomerId, OrderId, DateId, SupplierId, ProductId ),
+               CONSTRAINT FK_Fact_Customer_Orders_CustomerId FOREIGN KEY ( CustomerId ) REFERENCES Dim_Customer ( CustomerId ),
+               CONSTRAINT FK_Fact_Customer_Orders_DateId FOREIGN KEY ( DateId ) REFERENCES Dim_Date ( DateId ),
+               CONSTRAINT FK_Fact_Customer_Orders_OrderId FOREIGN KEY ( OrderId ) REFERENCES Dim_Order ( OrderId ),
+               CONSTRAINT FK_Fact_Customer_Orders_ProductId FOREIGN KEY ( ProductId ) REFERENCES Dim_Product ( ProductId ),
+               CONSTRAINT FK_Fact_Customer_Orders_SupplierId FOREIGN KEY ( SupplierId ) REFERENCES Dim_Supplier ( SupplierId )
+              )
+              STAGE_FILE_FORMAT =
+              (
+               FORMAT_NAME = 'CsvFileFormat'
+              );
+      rollback:
+        - sql:
+            dbms: snowflake
+            sql: |-
+              DROP TABLE Schema_1."Fact Customer Orders";
+  - changeSet:
+      id: "Schema_1"
+      author: sqldbm
+      changes:
+        - sql:
+            dbms: snowflake
+            sql: |-
+              CREATE SCHEMA Schema_1;
+      rollback:
+        - sql:
+            dbms: snowflake
+            sql: |-
+              DROP SCHEMA Schema_1;
+  - changeSet:
+      id: "CsvFileFormat"
+      author: sqldbm
+      changes:
+        - sql:
+            dbms: snowflake
+            sql: |-
+              CREATE FILE FORMAT CsvFileFormat
+               TYPE = CSV
+               COMPRESSION = BROTLI;
+      rollback:
+        - sql:
+            dbms: snowflake
+            sql: |-
+              DROP FILE FORMAT CsvFileFormat;
+  - changeSet:
+      id: "InlineJsonFileFormat"
+      author: sqldbm
+      changes:
+        - sql:
+            dbms: snowflake
+            sql: |-
+              CREATE FILE FORMAT InlineJsonFileFormat
+               TYPE = JSON;
+      rollback:
+        - sql:
+            dbms: snowflake
+            sql: |-
+              DROP FILE FORMAT InlineJsonFileFormat;
