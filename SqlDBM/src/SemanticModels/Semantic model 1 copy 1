@@ -1,0 +1,35 @@
+CALL SYSTEM$CREATE_SEMANTIC_VIEW_FROM_YAML('', $$
+name: Semantic_model_1_copy_1
+tables:
+- name: Dim_Customer
+  base_table:
+    table: Dim_Customer
+  primary_key:
+    columns:
+    - CustomerId
+  dimensions:
+  - name: CustomerName_1
+    expr: CustomerName
+    data_type: string
+  - name: Phone
+    expr: Phone
+    data_type: string
+  - name: Custom_field
+  facts:
+  - name: CustomerId
+    expr: CustomerId
+    data_type: int
+    access_modifier: public_access
+  - name: Filter
+    synonyms: []
+    expr: ''
+    data_type: BOOLEAN
+    access_modifier: public_access
+    labels:
+    - filter
+  metrics:
+  - name: Metric
+    synonyms: []
+    expr: ''
+    access_modifier: public_access
+$$);
