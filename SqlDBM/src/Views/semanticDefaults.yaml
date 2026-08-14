@@ -1,0 +1,46 @@
+name: $$SQLDBM_DEFAULT
+tables:
+- name: Fact_Customer_Orders
+  base_table:
+    schema: Schema_1
+    table: Fact Customer Orders
+  primary_key:
+    columns:
+    - CustomerId
+    - OrderId
+    - DateId
+    - SupplierId
+    - ProductId
+  facts:
+  - name: CustomerId
+    expr: CustomerId
+    data_type: int
+    access_modifier: public_access
+  - name: OrderId
+    expr: OrderId
+    data_type: int
+    access_modifier: public_access
+  - name: DateId
+    expr: DateId
+    data_type: int
+    access_modifier: public_access
+  - name: SupplierId
+    expr: SupplierId
+    data_type: int
+    access_modifier: public_access
+  - name: ProductId
+    expr: ProductId
+    data_type: int
+    access_modifier: public_access
+  - name: Price
+    expr: Price
+    data_type: decimal
+    access_modifier: public_access
+  - name: Quantity
+    expr: Quantity
+    data_type: int
+    access_modifier: public_access
+  - name: Profit
+    expr: Profit
+    data_type: decimal
+    access_modifier: public_access
