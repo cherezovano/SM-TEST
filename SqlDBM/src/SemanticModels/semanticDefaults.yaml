@@ -1,0 +1,20 @@
+name: $$SQLDBM_DEFAULT
+tables:
+- name: Dim_Supplier
+  base_table:
+    table: Dim_Supplier
+  primary_key:
+    columns:
+    - SupplierId
+  dimensions:
+  - name: CompanyName
+    expr: CompanyName
+    data_type: string
+  - name: Phone
+    expr: Phone
+    data_type: string
+  facts:
+  - name: SupplierId
+    expr: SupplierId
+    data_type: int
+    access_modifier: public_access
