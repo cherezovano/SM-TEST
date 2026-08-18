@@ -1,0 +1,37 @@
+name: $$SQLDBM_DEFAULT
+tables:
+- name: Order
+  description: |-
+    Order information
+    like Date, Amount
+  base_table:
+    schema: public
+    table: Order
+  primary_key:
+    columns:
+    - OrderId
+  unique_keys:
+  - columns:
+    - OrderNumber
+  dimensions:
+  - name: OrderNumber
+    expr: OrderNumber
+    data_type: varchar(10)
+    unique: true
+  time_dimensions:
+  - name: OrderDate
+    expr: OrderDate
+    data_type: timestamp
+  facts:
+  - name: OrderId
+    expr: OrderId
+    data_type: integer
+    access_modifier: public_access
+  - name: CustomerId
+    expr: CustomerId
+    data_type: integer
+    access_modifier: public_access
+  - name: TotalAmount
+    expr: TotalAmount
+    data_type: decimal(12,2)
+    access_modifier: public_access
